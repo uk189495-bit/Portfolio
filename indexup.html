@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujjawal Kumar — Software Development Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0E1F33;
+    --bg-panel:#16324F;
+    --bg-panel-2:#1C3D5F;
+    --paper:#EDE8DC;
+    --paper-dim:#B9C4CC;
+    --copper:#CC8B3C;
+    --copper-bright:#E3A75C;
+    --green:#6FCF97;
+    --line:#2A4A6B;
+    --ink:#0B1622;
+    --display: 'Space Grotesk', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background-color:var(--bg-deep);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: -1px -1px;
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,31,51,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px;}
+  .brand{font-family:var(--mono); font-size:14px; color:var(--copper-bright); letter-spacing:0.02em;}
+  .navlinks{display:flex; gap:26px; font-family:var(--mono); font-size:13px;}
+  .navlinks a{color:var(--paper-dim); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px; transition:color .15s, border-color .15s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--paper); border-color:var(--copper);}
+  @media(max-width:600px){ .navlinks{gap:14px; font-size:11.5px;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:88px 0 70px; position:relative;}
+  .kicker{
+    font-family:var(--mono); font-size:13px; color:var(--paper-dim);
+    margin:0 0 18px; display:flex; align-items:center; gap:10px;
+  }
+  .kicker .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(111,207,151,0.18);}
+  h1.name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(38px, 6vw, 62px);
+    margin:0 0 6px; color:var(--paper); line-height:1.05; letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:var(--display); font-weight:500;
+    font-size:clamp(17px,2.4vw,22px); color:var(--copper-bright); margin:0 0 26px;
+  }
+  .lede{max-width:560px; font-size:16.5px; color:var(--paper-dim); margin:0 0 34px;}
+  .contact-row{display:flex; flex-wrap:wrap; gap:10px 14px; font-family:var(--mono); font-size:13px;}
+  .contact-row a, .contact-row span{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:8px 13px; border:1px solid var(--line); border-radius:3px;
+    text-decoration:none; color:var(--paper); background:rgba(255,255,255,0.02);
+    transition:border-color .15s, background .15s;
+  }
+  .contact-row a:hover{border-color:var(--copper); background:rgba(204,139,60,0.08);}
+
+  .trace-svg{position:absolute; right:0; top:60px; width:min(320px, 32vw); opacity:0.9; pointer-events:none;}
+  .trace-path{
+    fill:none; stroke:var(--copper); stroke-width:2;
+    stroke-dasharray:600; stroke-dashoffset:600;
+    animation:draw 1.8s ease-out forwards 0.3s;
+  }
+  .trace-node{fill:var(--bg-deep); stroke:var(--copper); stroke-width:2; opacity:0; animation:fadeIn .4s ease-out forwards;}
+  .trace-node.n1{animation-delay:0.7s;}
+  .trace-node.n2{animation-delay:1.1s;}
+  .trace-node.n3{animation-delay:1.5s;}
+  .trace-node.n4{animation-delay:1.9s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadeIn{to{opacity:1;}}
+  @media(max-width:760px){ .trace-svg{display:none;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .sec-index{font-family:var(--mono); font-size:13px; color:var(--copper);}
+  h2{font-family:var(--display); font-size:28px; font-weight:600; margin:0; color:var(--paper);}
+  .rule{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about-panel{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:4px;
+    padding:30px 32px; font-size:16px; color:var(--paper-dim);
+  }
+  .about-panel strong{color:var(--paper); font-weight:600;}
+
+  /* ---------- SKILLS: schematic ---------- */
+  .schematic{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:4px;
+    padding:36px 28px; position:relative;
+  }
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:22px;}
+  .skill-node{
+    border:1px solid var(--line); border-radius:3px; padding:16px 16px 14px;
+    background:rgba(255,255,255,0.015); position:relative;
+  }
+  .skill-node::before{
+    content:''; position:absolute; left:-1px; top:16px; width:8px; height:8px;
+    border-radius:50%; background:var(--bg-panel); border:2px solid var(--copper);
+    transform:translateX(-50%);
+  }
+  .skill-node h3{
+    font-family:var(--mono); font-size:12px; color:var(--copper-bright);
+    margin:0 0 10px; font-weight:500;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:7px;}
+  .skill-tags span{
+    font-family:var(--mono); font-size:12.5px; color:var(--paper);
+    border:1px solid var(--line); padding:4px 9px; border-radius:3px;
+    background:rgba(0,0,0,0.15);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border:1px solid var(--line); border-radius:4px; overflow:hidden;
+    background:var(--bg-panel); margin-bottom:24px;
+  }
+  .project-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:18px;
+    padding:24px 28px 0;
+  }
+  .project h3{font-family:var(--display); font-size:21px; margin:0 0 6px; color:var(--paper);}
+  .project .stack{font-family:var(--mono); font-size:12.5px; color:var(--copper-bright);}
+  .project-diagram{width:88px; height:56px; flex-shrink:0;}
+  .project ul{margin:16px 0 26px; padding-left:20px; color:var(--paper-dim); font-size:15px;}
+  .project ul{padding:0 28px 26px 46px;}
+  .project li{margin-bottom:8px;}
+  .project li::marker{color:var(--copper);}
+  .project-link{
+    display:inline-block; margin:-8px 28px 24px; padding:8px 16px;
+    font-family:var(--mono); font-size:12.5px; color:var(--copper-bright);
+    border:1px solid var(--copper); border-radius:3px; text-decoration:none;
+  }
+  .project-link:hover{background:var(--copper); color:var(--bg-panel);}
+
+  /* ---------- EDUCATION timeline ---------- */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .tl-item{position:relative; padding-bottom:30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-26px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg-deep); border:2px solid var(--copper);
+  }
+  .tl-date{font-family:var(--mono); font-size:12.5px; color:var(--copper-bright); margin-bottom:4px;}
+  .tl-title{font-family:var(--display); font-size:17px; color:var(--paper); margin-bottom:2px; font-weight:600;}
+  .tl-sub{font-size:14px; color:var(--paper-dim);}
+
+  /* ---------- CERTS + ACHIEVEMENTS ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media(max-width:700px){ .two-col{grid-template-columns:1fr;} }
+  .card{background:var(--bg-panel); border:1px solid var(--line); border-radius:4px; padding:24px 26px;}
+  .card h3{font-family:var(--mono); font-size:13px; color:var(--copper-bright); margin:0 0 16px; font-weight:500;}
+  .card ul{margin:0; padding-left:0; list-style:none;}
+  .card li{
+    font-size:14.5px; color:var(--paper-dim); padding:10px 0; border-top:1px solid var(--line);
+  }
+  .card li:first-child{border-top:none; padding-top:0;}
+  .card li:last-child{padding-bottom:0;}
+  .card li strong{color:var(--paper); display:block; font-weight:500; margin-bottom:2px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:80px 0 60px;}
+  .cta-panel{
+    background:var(--paper); color:var(--ink); border-radius:6px;
+    padding:48px 40px; text-align:center;
+  }
+  .cta-panel h2{color:var(--ink);}
+  .cta-panel p{color:#3A4048; max-width:440px; margin:10px auto 26px; font-size:15.5px;}
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:14px;
+    padding:13px 24px; border-radius:3px; text-decoration:none;
+    transition:background .15s;
+  }
+  .cta-btn:hover{background:#000;}
+  .foot-links{display:flex; justify-content:center; gap:22px; margin-top:28px; font-family:var(--mono); font-size:13px;}
+  .foot-links a{text-decoration:none; color:#3A4048; border-bottom:1px solid transparent;}
+  .foot-links a:hover{border-color:var(--ink);}
+  .foot-note{text-align:center; margin-top:40px; font-family:var(--mono); font-size:12px; color:var(--paper-dim); opacity:0.6;}
+
+  :focus-visible{outline:2px solid var(--copper-bright); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">UK / SDE.fresher</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#more">Certs</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><span class="dot"></span>Open to Software Development Engineer roles — Fresher, 2027</p>
+    <h1 class="name">Ujjawal Kumar</h1>
+    <p class="role">Software Development Engineer</p>
+    <p class="lede">Computer Science undergraduate building software that reaches past the screen — from a vote-integrity system in Java and MySQL to a home automation rig running on an ESP8266. Comfortable moving between application logic and the hardware it talks to.</p>
+    <div class="contact-row">
+      <a href="mailto:uksingh1254@gmail.com">✉ uksingh1254@gmail.com</a>
+      <a href="tel:+916287869563">☎ +91 6287869563</a>
+      <span>📍 Bhopal, India</span>
+      <a href="https://linkedin.com/in/ujjawal-kumar-ba047a295" target="_blank" rel="noopener">in/ujjawal-kumar</a>
+      <a href="https://github.com/uk189495-bit" target="_blank" rel="noopener">↗ github.com/uk189495-bit</a>
+    </div>
+  </div>
+
+  <svg class="trace-svg" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path class="trace-path" d="M10 20 L10 70 L90 70 L90 120 L200 120 L200 60 L280 60 L280 160 L150 160 L150 200" />
+    <circle class="trace-node n1" cx="10" cy="20" r="5"/>
+    <circle class="trace-node n2" cx="90" cy="70" r="5"/>
+    <circle class="trace-node n3" cx="200" cy="120" r="5"/>
+    <circle class="trace-node n4" cx="150" cy="200" r="5"/>
+  </svg>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="sec-index">§1</span>
+      <h2>About</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="about-panel">
+      I'm a <strong>3rd-year B.Tech Computer Science</strong> student at Technocrats Institute of Technology and Science, Bhopal (CGPA 7.84, graduating 2027), looking for a <strong>Software Development Engineer</strong> fresher role. My strongest fundamentals are Java, OOP, and database design — and I like putting them to work on things I can point to: a full voting system with real integrity checks, and an IoT rig that automates a home over Wi-Fi. I'm currently sharpening data structures &amp; algorithms and exploring machine learning and cloud fundamentals alongside my coursework.
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="sec-index">§2</span>
+      <h2>Skills</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="schematic">
+      <div class="skill-groups">
+        <div class="skill-node">
+          <h3>LANGUAGES</h3>
+          <div class="skill-tags"><span>Java</span><span>JavaScript</span></div>
+        </div>
+        <div class="skill-node">
+          <h3>WEB</h3>
+          <div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+        <div class="skill-node">
+          <h3>DATABASES</h3>
+          <div class="skill-tags"><span>MySQL</span></div>
+        </div>
+        <div class="skill-node">
+          <h3>CONCEPTS</h3>
+          <div class="skill-tags"><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span></div>
+        </div>
+        <div class="skill-node">
+          <h3>TOOLS &amp; PLATFORMS</h3>
+          <div class="skill-tags"><span>Arduino IDE</span><span>ESP8266</span><span>SAP ABAP</span></div>
+        </div>
+        <div class="skill-node">
+          <h3>FAMILIAR AREAS</h3>
+          <div class="skill-tags"><span>ML fundamentals</span><span>AI tools</span><span>IoT integration</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="sec-index">§3</span>
+      <h2>Projects</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3>CareerPilot — AI-Powered Placement &amp; Career Preparation Platform</h3>
+          <div class="stack">HTML · CSS · JavaScript · Google Stitch · Google AI Studio · Git/GitHub</div>
+        </div>
+        <svg class="project-diagram" viewBox="0 0 88 56" aria-hidden="true">
+          <circle cx="44" cy="12" r="8" fill="none" stroke="#6FCF97" stroke-width="1.5"/>
+          <rect x="4" y="36" width="22" height="14" rx="2" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="33" y="36" width="22" height="14" rx="2" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="62" y="36" width="22" height="14" rx="2" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <path d="M40 19 L15 36 M44 20 L44 36 M48 19 L73 36" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <ul>
+        <li>Built an AI-powered placement preparation platform for college students and fresh graduates, bringing resume analysis, skill-gap identification, job application tracking, and interview practice into one place.</li>
+        <li>Developed the front end in HTML, CSS, and JavaScript with a UI designed in Google Stitch, and shipped it as a live web app using Google AI Studio and Git/GitHub.</li>
+      </ul>
+      <a class="project-link" href="https://ais-pre-kdvlmoo4unxkokutuxcylg-335937809184.asia-northeast1.run.app" target="_blank" rel="noopener">↗ Live Demo</a>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3>Online Voting System</h3>
+          <div class="stack">Java · MySQL</div>
+        </div>
+        <svg class="project-diagram" viewBox="0 0 88 56" aria-hidden="true">
+          <rect x="4" y="6" width="24" height="16" rx="2" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="60" y="6" width="24" height="16" rx="2" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="32" y="34" width="24" height="16" rx="2" fill="none" stroke="#6FCF97" stroke-width="1.5"/>
+          <path d="M16 22 L44 34 M72 22 L44 34" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <ul>
+        <li>Designed and built a full voting platform in Java with a MySQL backend — voter authentication, candidate management, and secure vote casting.</li>
+        <li>Implemented database-driven logic for real-time result generation, enforcing one-vote-per-voter integrity with zero duplicate votes across the full test dataset.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3>AI-Based Smart Home Assistant</h3>
+          <div class="stack">ESP8266 · Arduino IDE · IoT</div>
+        </div>
+        <svg class="project-diagram" viewBox="0 0 88 56" aria-hidden="true">
+          <circle cx="44" cy="28" r="9" fill="none" stroke="#6FCF97" stroke-width="1.5"/>
+          <rect x="4" y="6" width="16" height="12" rx="1.5" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="4" y="38" width="16" height="12" rx="1.5" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="68" y="6" width="16" height="12" rx="1.5" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <rect x="68" y="38" width="16" height="12" rx="1.5" fill="none" stroke="#CC8B3C" stroke-width="1.5"/>
+          <path d="M35 28 L20 12 M35 28 L20 44 M53 28 L68 12 M53 28 L68 44" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <ul>
+        <li>Built an IoT home-automation system on ESP8266 for real-time monitoring and remote control of household appliances.</li>
+        <li>Integrated sensors, Wi-Fi connectivity, and relay modules with cloud connectivity to automate appliance operation without manual intervention.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="sec-index">§4</span>
+      <h2>Education</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2027</div>
+        <div class="tl-title">B.Tech, Computer Science · CGPA 7.84</div>
+        <div class="tl-sub">Technocrats Institute of Technology and Science, Bhopal</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2023</div>
+        <div class="tl-title">Senior Secondary (XII) · 68%</div>
+        <div class="tl-sub">Open Minds A Birla School, Kankarbagh, Patna</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021</div>
+        <div class="tl-title">Secondary (X) · 65%</div>
+        <div class="tl-sub">New Modern Public School, Bihariganj, Bihar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="sec-index">§5</span>
+      <h2>Certifications &amp; Achievements</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>CERTIFICATIONS</h3>
+        <ul>
+          <li><strong>Microsoft Azure Fundamentals</strong>AZ-900</li>
+          <li><strong>SAP Certified — Backend Developer</strong>ABAP Cloud</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ACHIEVEMENTS &amp; ACTIVITIES</h3>
+        <ul>
+          <li><strong>Capgemini Brand Quest 2026</strong>Participated — national-level campus engagement competition</li>
+          <li><strong>Customer churn prediction model</strong>Applied ML concepts to a real-world business problem</li>
+          <li><strong>Competitive coding</strong>Regular DSA practice across multiple platforms</li>
+          <li><strong>CBSE Games &amp; Events</strong>Served as Coordinator and Official — leadership &amp; event management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-panel">
+      <h2>Let's build something.</h2>
+      <p>Open to Software Development Engineer opportunities for 2027 graduates — happy to walk through any project in more depth.</p>
+      <a class="cta-btn" href="mailto:uksingh1254@gmail.com">✉ Email me</a>
+      <div class="foot-links">
+        <a href="https://linkedin.com/in/ujjawal-kumar-ba047a295" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/uk189495-bit" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916287869563">+91 6287869563</a>
+      </div>
+    </div>
+    <p class="foot-note">Bhopal, India</p>
+  </div>
+</footer>
+
+</body>
+</html>
